@@ -5,14 +5,15 @@ description: Checks whether an iOS app is ready to submit to the App Store, usin
 
 # Launch check
 
-The free launch check from Ready for Distribution: a ✓/✗ list of everything App Store Connect needs before you submit, plus a few checks on the Xcode project. It only reads. The tool has two commands, `check` and `setup`, and no way to change the App Store Connect account.
+The free launch check from Ready for Distribution: a ✓/✗ list of everything App Store Connect needs before you submit, plus a few checks on the Xcode project. It only reads. The tool (`scripts/rfd.py`) has two commands, `check` and `setup`, and no way to change the App Store Connect account.
 
 ## Steps
 
-1. Run it from the project folder (the one with the `.xcodeproj` or `project.yml`):
+1. Run the tool that sits in this skill's folder (`scripts/rfd.py`, next to this SKILL.md), from the project folder (the one with the `.xcodeproj` or `project.yml`). For a project install that is:
    ```
-   python3 .claude/rfd/rfd.py check
+   python3 .claude/skills/launch-check/scripts/rfd.py check
    ```
+   For a global install, use `~/.claude/skills/launch-check/scripts/rfd.py` instead.
    If it says there are no settings yet, do the setup steps at the bottom first.
 2. Show the person the full list as it printed.
 3. Explain each ✗ in one plain sentence, in the order they should be fixed, and say where to fix it by hand:
@@ -37,6 +38,6 @@ The free launch check from Ready for Distribution: a ✓/✗ list of everything 
 
 Ask the person for three things from App Store Connect → Users and Access → Integrations → Team Keys: the Key ID, the Issuer ID (above the keys table), and the app's bundle ID. The key file (`AuthKey_<KEY_ID>.p8`) must be in `~/.appstoreconnect/private_keys/` (trap 06). If they only see "Request Access", the Account Holder clicks it once (trap 05). Never ask them to paste the contents of the .p8 file. Then:
 ```
-python3 .claude/rfd/rfd.py setup --key-id <KEY_ID> --issuer-id <ISSUER_ID> --bundle-id <BUNDLE_ID>
+python3 .claude/skills/launch-check/scripts/rfd.py setup --key-id <KEY_ID> --issuer-id <ISSUER_ID> --bundle-id <BUNDLE_ID>
 ```
 Setup saves the settings in `~/.appstoreconnect/rfd.json` (their home folder, not the project) and makes one read-only test call. If setup finds the key file in Downloads or Desktop, ask before letting it move it (add `--yes` once they agree).

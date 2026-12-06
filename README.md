@@ -29,11 +29,18 @@ You need a Mac with Xcode and Claude Code, a paid Apple Developer Program member
 From your app's project folder:
 
 ```bash
-git clone --depth 1 https://github.com/threemarksllc/launch-check /tmp/launch-check
-mkdir -p .claude/skills .claude/rfd
-cp -R /tmp/launch-check/skills/launch-check .claude/skills/
-cp /tmp/launch-check/rfd/rfd.py .claude/rfd/
+npx -y skills add threemarksllc/launch-check --skill launch-check --agent claude-code
 ```
+
+Or by hand:
+
+```bash
+git clone --depth 1 https://github.com/threemarksllc/launch-check /tmp/launch-check
+mkdir -p .claude/skills
+cp -R /tmp/launch-check/skills/launch-check .claude/skills/
+```
+
+Everything lives in one folder: `.claude/skills/launch-check/` (the skill plus `scripts/rfd.py`).
 
 Restart Claude Code so it picks up the skill.
 
@@ -53,7 +60,7 @@ Ask Claude:
 
 > Is my app ready to submit?
 
-Run it again after each fix. You can also run it yourself: `python3 .claude/rfd/rfd.py check`.
+Run it again after each fix. You can also run it yourself: `python3 .claude/skills/launch-check/scripts/rfd.py check`.
 
 ## Where it came from
 

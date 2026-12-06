@@ -23,7 +23,16 @@ from pathlib import Path
 VERSION = "1.0.0"
 API = "https://api.appstoreconnect.apple.com"
 KEY_DIR = Path.home() / ".appstoreconnect" / "private_keys"
-SETUP_HINT = "python3 .claude/rfd/rfd.py setup"
+def _self_cmd():
+    """How to run this script again, relative to the current folder when possible."""
+    me = Path(__file__).resolve()
+    try:
+        me = me.relative_to(Path.cwd())
+    except ValueError:
+        pass
+    return "python3 " + shlex.quote(str(me))
+
+SETUP_HINT = _self_cmd() + " setup"
 
 # ─────────────────────────────────────────────────────────────────────────────────────────────
 # 1. Trap numbers. These point to the matching trap in the Ready for Distribution guide.
@@ -565,7 +574,7 @@ def cmd_setup(args):
         die(f"Connected, but there's no app with bundle ID {bundle} in this account.",
             "Create the app record in App Store Connect → Apps → +, or fix the bundle ID and run setup again.")
     say(f"✓ Connected. Found {app['attributes']['name']} ({bundle}).")
-    say("Next: python3 .claude/rfd/rfd.py check")
+    say(f"Next: {_self_cmd()} check")
     return 0
 
 # ─────────────────────────────────────────────────────────────────────────────────────────────
